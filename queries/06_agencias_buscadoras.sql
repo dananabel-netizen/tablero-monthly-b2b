@@ -1,14 +1,13 @@
--- Agencias Buscadoras por mes
--- Query 06 | COUNT DISTINCT partner_id con searchid en canal HotelDo
+-- Agencias Buscadoras por mes + searches
+-- Query 06 | Fuente: analytics.b2b_fact_html_conversion (reemplaza bi_web_traffic, que daba timeout)
+-- Buscadora = partner_id con flow_search_count > 0 en canal HotelDo
 
-SELECT
-    SUBSTR(CAST(date AS VARCHAR), 1, 7) AS month,
-    COUNT(DISTINCT partner_id)           AS buscadoras
-FROM data.lake.bi_web_traffic
-WHERE channel LIKE '%hoteldo%'
-    AND line_of_business = 'B2B'
-    AND searchid IS NOT NULL
-    AND CAST(date AS DATE) >= DATE '2025-01-01'
-    AND CAST(date AS DATE) <= DATE '2026-12-31'
-GROUP BY 1
-ORDER BY 1
+select
+    event_month                                                        as month,   -- AAMM (ej. 2610)
+    count(distinct case when flow_search_count > 0 then partner_id end) as buscadoras,
+    sum(flow_search_count)                                             as searches
+from analytics.b2b_fact_html_conversion
+where channel like '%hoteldo%'
+    and event_date >= date '2025-01-01'
+group by 1
+order by 1
