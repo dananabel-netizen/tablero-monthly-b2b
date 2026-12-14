@@ -3277,6 +3277,10 @@ function renderResumen(sel, cmp) {
   const ordTot  = d   ? (d.orders_confirmado||0)+(d.orders_cancelado||0)+(d.orders_activo||0)   : 0;
   const ordTotM = mom ? (mom.orders_confirmado||0)+(mom.orders_cancelado||0)+(mom.orders_activo||0) : 0;
   const ordTotY = y   ? (y.orders_confirmado||0)+(y.orders_cancelado||0)+(y.orders_activo||0)   : 0;
+  // Bookings = reservas confirmadas + activas (sin canceladas)
+  const bk  = d   ? (d.orders_confirmado||0)+(d.orders_activo||0)   : 0;
+  const bkM = mom ? (mom.orders_confirmado||0)+(mom.orders_activo||0) : 0;
+  const bkY = y   ? (y.orders_confirmado||0)+(y.orders_activo||0)   : 0;
   const crv   = (ordTot  && d?.searches)   ? +(ordTot  / d.searches   * 100).toFixed(2) : null;
   const crvMom= (ordTotM && mom?.searches) ? +(ordTotM / mom.searches * 100).toFixed(2) : null;
   const crvY  = (ordTotY && y?.searches)   ? +(ordTotY / y.searches   * 100).toFixed(2) : null;
@@ -3296,10 +3300,11 @@ function renderResumen(sel, cmp) {
     },
     {
       icon:'📋', lbl:'Bookings',
-      val: ordTot,
+      note: 'Confirmadas + activas',
+      val: bk,
       fmt: v => v==null ? '—' : v.toLocaleString('es-AR'),
-      momV: mom ? vp(ordTot, ordTotM) : null,
-      yoyV: y   ? vp(ordTot, ordTotY) : null,
+      momV: mom ? vp(bk, bkM) : null,
+      yoyV: y   ? vp(bk, bkY) : null,
     },
     {
       icon:'📈', lbl:'CVR (Orders/Búsquedas)',
