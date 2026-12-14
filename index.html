@@ -300,7 +300,7 @@ tr.open>.stbl-name .expand-btn{color:var(--orange)}
     <div id="t0" class="tab-panel active">
       <!-- KPIs grandes -->
       <div id="t0-kpis" class="kpi-row" style="grid-template-columns:repeat(5,1fr)"></div>
-      <div id="t0-kpis2" class="kpi-row" style="grid-template-columns:repeat(4,1fr)"></div>
+      <div id="t0-kpis2" class="kpi-row" style="grid-template-columns:repeat(5,1fr)"></div>
 
       <!-- Conclusiones automáticas -->
       <div class="card">
@@ -410,6 +410,18 @@ tr.open>.stbl-name .expand-btn{color:var(--orange)}
         <div id="t2-frec-table"></div>
         <div class="ins-section-title" style="margin-top:20px">Insights — Frecuencia de Compra</div>
         <div class="ins-row" id="t2-frec-ins"></div>
+      </div>
+
+      <!-- Retención de agencias -->
+      <div class="card">
+        <div class="card-hdr">
+          <div class="card-titles">
+            <div class="card-title">Retención de Agencias</div>
+            <div class="card-sub" id="t2-ret-sub">Agencias que compraron el mes anterior y volvieron a comprar</div>
+          </div>
+        </div>
+        <div id="t2-ret-table"></div>
+        <div id="t2-ret-note" style="margin-top:10px;font-size:11px;color:var(--mut);line-height:1.5"></div>
       </div>
     </div>
 
@@ -652,6 +664,7 @@ const MONTHLY = {
     gb_confirmado: 23650093, gb_cancelado: 18420261, gb_activo: 26730,
     orders_confirmado: 34869, orders_cancelado: 18514, orders_activo: 22,
     agencias_3w: 1757, frec_sem: 2.0, sem_com: 4,
+    ret: {'tot':[5999,4745], 'ca':[5453,4196], 'c':[5453,4195]},
     productos: {'Hoteles':8876739, 'Vuelos':6046751, 'Disney':3151860, 'Paquete':2584631, 'Universal':1652914, 'Actividades':603070, 'Autos':270714, 'Traslados':159693, 'Alquileres':140834, 'Asistencia':90120},
     paises: {'BR':13032099, 'MX':5483017, 'CO':2968733, 'AR':694155, 'CL':619983, 'PE':520724, 'PA':74793, 'US':60357, 'UY':682},
     cancel_tipo: {'Timeout Client':6692403, 'Agency Canceled':5388046, 'Booking Error':2063404, 'Risk Rejected':1542279, 'Collection Error':1518067, 'Duplicated Reservation':130452},
@@ -681,6 +694,7 @@ const MONTHLY = {
     gb_confirmado: 25149068, gb_cancelado: 18735746, gb_activo: 5107,
     orders_confirmado: 35853, orders_cancelado: 17860, orders_activo: 2,
     nr: 2302410, agencias_3w: 1946, frec_sem: 2.04, sem_com: 4,
+    ret: {'tot':[6609,5149], 'ca':[6066,4570], 'c':[6065,4569]},
     productos: {'Hoteles':8763823, 'Vuelos':6425182, 'Disney':3987128, 'Paquete':2504314, 'Universal':2151876, 'Actividades':622629, 'Autos':209325, 'Alquileres':169667, 'Traslados':151162, 'Asistencia':69332},
     paises: {'BR':15019463, 'MX':5638773, 'CO':2781367, 'AR':514052, 'CL':471942, 'PE':453902, 'US':50620, 'PA':36916, 'UY':7700},
     cancel_tipo: {'Timeout Client':7104639, 'Agency Canceled':5432631, 'Booking Error':2386339, 'Collection Error':1460064, 'Risk Rejected':1021472, 'Duplicated Reservation':74957},
@@ -710,6 +724,7 @@ const MONTHLY = {
     gb_confirmado: 25475504, gb_cancelado: 22013262, gb_activo: 26769,
     orders_confirmado: 39056, orders_cancelado: 20172, orders_activo: 24,
     nr: 2530300, agencias_3w: 2713, frec_sem: 2.36, sem_com: 5,
+    ret: {'tot':[6771,5375], 'ca':[6216,4758], 'c':[6216,4758]},
     productos: {'Hoteles':10918907, 'Vuelos':7405755, 'Paquete':3159779, 'Disney':1657430, 'Universal':985522, 'Actividades':534809, 'Autos':259563, 'Traslados':169741, 'Alquileres':164161, 'Asistencia':97941, 'Carrito':123},
     paises: {'BR':12976714, 'MX':7152359, 'CO':3207786, 'CL':793175, 'AR':642083, 'PE':366270, 'US':68745, 'PA':29219, 'UY':7777},
     cancel_tipo: {'Timeout Client':8472690, 'Agency Canceled':6087283, 'Booking Error':3179477, 'Collection Error':1549973, 'Risk Rejected':1049645, 'Duplicated Reservation':121315},
@@ -739,6 +754,7 @@ const MONTHLY = {
     gb_confirmado: 22524087, gb_cancelado: 19897901, gb_activo: 11287,
     orders_confirmado: 35672, orders_cancelado: 18300, orders_activo: 13,
     nr: 2346853, agencias_3w: 1794, frec_sem: 1.98, sem_com: 4,
+    ret: {'tot':[7217,5504], 'ca':[6619,4903], 'c':[6618,4903]},
     productos: {'Hoteles':9509835, 'Vuelos':6463232, 'Paquete':3208084, 'Disney':1062524, 'Universal':969012, 'Actividades':555895, 'Autos':243553, 'Traslados':183396, 'Alquileres':152045, 'Asistencia':96971, 'Carrito':1739},
     paises: {'BR':11156621, 'MX':6662493, 'CO':2597252, 'CL':735294, 'AR':546320, 'PE':429797, 'PA':62196, 'US':40534, 'UY':8050},
     cancel_tipo: {'Timeout Client':8030083, 'Agency Canceled':5139314, 'Booking Error':2927731, 'Collection Error':1292725, 'Risk Rejected':1069292, 'Duplicated Reservation':124298},
@@ -768,6 +784,7 @@ const MONTHLY = {
     gb_confirmado: 25856589, gb_cancelado: 21162929, gb_activo: 35777,
     orders_confirmado: 40177, orders_cancelado: 20007, orders_activo: 23,
     nr: 2644821, agencias_3w: 2092, frec_sem: 2.05, sem_com: 4,
+    ret: {'tot':[7087,5635], 'ca':[6533,5067], 'c':[6533,5067]},
     productos: {'Hoteles':10920900, 'Vuelos':7156060, 'Paquete':4144451, 'Disney':1124828, 'Universal':1026909, 'Actividades':575555, 'Autos':286986, 'Traslados':218295, 'Alquileres':191424, 'Asistencia':104774, 'Carrito':12387},
     paises: {'BR':12711613, 'MX':8209843, 'CO':3109813, 'CL':690541, 'AR':561012, 'PE':251112, 'PA':81647, 'US':34713, 'UY':12773},
     cancel_tipo: {'Timeout Client':8205822, 'Agency Canceled':5596108, 'Booking Error':3027929, 'Collection Error':1510895, 'Risk Rejected':1269699, 'Duplicated Reservation':150225},
@@ -797,6 +814,7 @@ const MONTHLY = {
     gb_confirmado: 25701119, gb_cancelado: 21375574, gb_activo: 52658,
     orders_confirmado: 38394, orders_cancelado: 19179, orders_activo: 36,
     nr: 2686339, agencias_3w: 2840, frec_sem: 2.37, sem_com: 5,
+    ret: {'tot':[7394,5693], 'ca':[6864,5138], 'c':[6863,5137]},
     productos: {'Hoteles':10791823, 'Vuelos':6778090, 'Paquete':3116841, 'Disney':1908154, 'Universal':1510366, 'Actividades':709554, 'Autos':268135, 'Traslados':247020, 'Alquileres':183968, 'Asistencia':97811, 'Carrito':13588},
     paises: {'BR':12592254, 'MX':7826485, 'CO':2924560, 'CL':1284528, 'AR':481276, 'PE':288759, 'US':58806, 'PA':43177, 'UY':17391},
     cancel_tipo: {'Timeout Client':8338091, 'Agency Canceled':5489269, 'Booking Error':3003157, 'Collection Error':1678787, 'Risk Rejected':1145567, 'Duplicated Reservation':154157},
@@ -826,6 +844,7 @@ const MONTHLY = {
     gb_confirmado: 26391997, gb_cancelado: 21405436, gb_activo: 30147,
     orders_confirmado: 40980, orders_cancelado: 19615, orders_activo: 33,
     nr: 2707021, agencias_3w: 2065, frec_sem: 2.02, sem_com: 4,
+    ret: {'tot':[7290,5781], 'ca':[6713,5208], 'c':[6712,5207]},
     productos: {'Hoteles':11892883, 'Vuelos':7227592, 'Paquete':3119041, 'Universal':1384969, 'Disney':1088637, 'Actividades':681502, 'Autos':299848, 'Traslados':279073, 'Alquileres':190696, 'Asistencia':109820, 'Carrito':12220},
     paises: {'BR':11287529, 'MX':9610892, 'CO':3266527, 'CL':753348, 'AR':684991, 'PE':337977, 'US':122452, 'PA':65562, 'UY':14635},
     cancel_tipo: {'Timeout Client':8495541, 'Agency Canceled':5031209, 'Booking Error':3530336, 'Collection Error':1655785, 'Risk Rejected':1042673, 'Duplicated Reservation':208218},
@@ -855,6 +874,7 @@ const MONTHLY = {
     gb_confirmado: 22647692, gb_cancelado: 17858354, gb_activo: 82435,
     orders_confirmado: 37051, orders_cancelado: 17181, orders_activo: 43,
     nr: 2317106, agencias_3w: 1991, frec_sem: 2.0, sem_com: 4,
+    ret: {'tot':[7615,5787], 'ca':[7104,5223], 'c':[7104,5223]},
     productos: {'Hoteles':9860083, 'Vuelos':6674656, 'Paquete':2600424, 'Disney':1082009, 'Universal':1011529, 'Actividades':549532, 'Autos':257215, 'Traslados':232061, 'Alquileres':167637, 'Asistencia':105347, 'Carrito':18198},
     paises: {'BR':10177784, 'MX':7226586, 'CO':2690891, 'AR':959602, 'CL':948912, 'PE':242448, 'US':129870, 'PA':57042, 'UY':3625},
     cancel_tipo: {'Timeout Client':7265063, 'Agency Canceled':4555880, 'Booking Error':2612923, 'Collection Error':1419463, 'Risk Rejected':825585, 'Duplicated Reservation':107030},
@@ -884,6 +904,7 @@ const MONTHLY = {
     gb_confirmado: 26001005, gb_cancelado: 19564450, gb_activo: 48796,
     orders_confirmado: 39597, orders_cancelado: 18095, orders_activo: 38,
     nr: 2585897, agencias_3w: 2874, frec_sem: 2.33, sem_com: 5,
+    ret: {'tot':[7476,5785], 'ca':[6928,5239], 'c':[6928,5238]},
     productos: {'Hoteles':10417558, 'Vuelos':7672135, 'Paquete':2879138, 'Disney':1369125, 'Carrito':1160354, 'Universal':1119857, 'Actividades':489325, 'Autos':337684, 'Traslados':225495, 'Alquileres':141518, 'Asistencia':123162},
     paises: {'BR':12793185, 'MX':7119182, 'CO':3527289, 'AR':997497, 'CL':903999, 'PE':371986, 'PA':55571, 'US':45612, 'UY':3325},
     cancel_tipo: {'Timeout Client':7542278, 'Agency Canceled':4936588, 'Booking Error':3000230, 'Collection Error':1739628, 'Risk Rejected':886274, 'Duplicated Reservation':103175},
@@ -913,6 +934,7 @@ const MONTHLY = {
     gb_confirmado: 29004319, gb_cancelado: 23865131, gb_activo: 85412,
     orders_confirmado: 41894, orders_cancelado: 20752, orders_activo: 65,
     nr: 2980746, agencias_3w: 2190, frec_sem: 2.02, sem_com: 4,
+    ret: {'tot':[7674,6105], 'ca':[7160,5526], 'c':[7159,5525]},
     productos: {'Hoteles':10762884, 'Vuelos':8422141, 'Paquete':3609533, 'Carrito':3559059, 'Disney':766522, 'Universal':587246, 'Autos':362818, 'Actividades':340233, 'Traslados':240402, 'Alquileres':135326, 'Asistencia':120214},
     paises: {'BR':14233788, 'MX':8042997, 'CO':3331175, 'CL':1757435, 'AR':999082, 'PE':330994, 'US':79751, 'PA':64034, 'UY':709},
     cancel_tipo: {'Timeout Client':9532342, 'Agency Canceled':6121893, 'Booking Error':3910300, 'Collection Error':1563646, 'Risk Rejected':1023751, 'Duplicated Reservation':173229},
@@ -942,6 +964,7 @@ const MONTHLY = {
     gb_confirmado: 33385785, gb_cancelado: 26951661, gb_activo: 287449,
     orders_confirmado: 42001, orders_cancelado: 22110, orders_activo: 234,
     nr: 3486729, agencias_3w: 2305, frec_sem: 2.03, sem_com: 4,
+    ret: {'tot':[8043,6316], 'ca':[7473,5695], 'c':[7473,5695]},
     productos: {'Hoteles':11033696, 'Vuelos':8703404, 'Carrito':5887195, 'Paquete':4163140, 'Universal':1226059, 'Disney':1147841, 'Autos':312276, 'Actividades':310615, 'Traslados':221772, 'Alquileres':169870, 'Asistencia':109119},
     paises: {'BR':18138710, 'MX':8214810, 'CO':3609458, 'CL':1743214, 'AR':1035664, 'PE':406451, 'PA':63149, 'US':62282, 'UY':299},
     cancel_tipo: {'Timeout Client':11387083, 'Agency Canceled':6146942, 'Booking Error':4437713, 'Collection Error':1770528, 'Risk Rejected':906551, 'Duplicated Reservation':244044},
@@ -971,6 +994,7 @@ const MONTHLY = {
     gb_confirmado: 29059247, gb_cancelado: 23761066, gb_activo: 231971,
     orders_confirmado: 35697, orders_cancelado: 18693, orders_activo: 186,
     nr: 2915480, agencias_3w: 2516, cotizaron: 4341, frec_sem: 2.2, sem_com: 5,
+    ret: {'tot':[8220,6143], 'ca':[7642,5547], 'c':[7642,5547]},
     productos: {'Hoteles':9625818, 'Vuelos':7477068, 'Carrito':5543745, 'Paquete':3186803, 'Universal':967192, 'Disney':830231, 'Autos':359645, 'Actividades':358745, 'Traslados':241285, 'Alquileres':167403, 'Asistencia':149216},
     paises: {'BR':15342861, 'MX':7220011, 'CO':3140110, 'CL':1643786, 'AR':1209296, 'PE':302145, 'US':60369, 'PA':54650, 'UY':11549},
     cancel_tipo: {'Timeout Client':9468253, 'Agency Canceled':4755367, 'Booking Error':4161220, 'Collection Error':2018915, 'Risk Rejected':927210, 'Duplicated Reservation':235648},
@@ -1000,6 +1024,7 @@ const MONTHLY = {
     gb_confirmado: 37195469, gb_cancelado: 29612241, gb_activo: 792551,
     orders_confirmado: 46997, orders_cancelado: 24600, orders_activo: 633,
     nr: 3962298, agencias_3w: 2628, cotizaron: 6031, frec_sem: 2.08, sem_com: 4,
+    ret: {'tot':[7804,6360], 'ca':[7252,5756], 'c':[7251,5753]},
     productos: {'Hoteles':12913619, 'Vuelos':9036675, 'Carrito':7310847, 'Paquete':4641179, 'Universal':872871, 'Disney':827868, 'Autos':368538, 'Actividades':354981, 'Traslados':260302, 'Alquileres':241509, 'Asistencia':200765},
     paises: {'BR':20074930, 'MX':8743882, 'CO':4172549, 'CL':1808939, 'AR':1581670, 'PE':631369, 'US':94054, 'PA':82548, 'UY':5529},
     cancel_tipo: {'Timeout Client':11758909, 'Agency Canceled':7735983, 'Booking Error':4583109, 'Collection Error':2292460, 'Risk Rejected':1168265, 'Duplicated Reservation':293298},
@@ -1029,6 +1054,7 @@ const MONTHLY = {
     gb_confirmado: 33875528, gb_cancelado: 28092998, gb_activo: 1192393,
     orders_confirmado: 42517, orders_cancelado: 23536, orders_activo: 923,
     nr: 3683521, agencias_3w: 2503, cotizaron: 5932, frec_sem: 2.05, sem_com: 4,
+    ret: {'tot':[8787,6824], 'ca':[8171,6142], 'c':[8168,6136]},
     productos: {'Hoteles':11767168, 'Vuelos':8290255, 'Carrito':6879998, 'Paquete':4215741, 'Disney':695607, 'Universal':673495, 'Actividades':315826, 'Autos':279549, 'Traslados':239074, 'Alquileres':193035, 'Asistencia':175508},
     paises: {'BR':18494158, 'MX':8369504, 'CO':3708655, 'CL':1383593, 'AR':1289581, 'PE':489229, 'PA':72359, 'US':65210, 'UY':3239},
     cancel_tipo: {'Timeout Client':10912090, 'Agency Canceled':6953591, 'Booking Error':4457880, 'Collection Error':2247185, 'Risk Rejected':1137208, 'Duplicated Reservation':296277},
@@ -1058,6 +1084,7 @@ const MONTHLY = {
     gb_confirmado: 40163919, gb_cancelado: 34004349, gb_activo: 1459870,
     orders_confirmado: 50437, orders_cancelado: 27511, orders_activo: 1072,
     nr: 4319156, agencias_3w: 3590, cotizaron: 6459, frec_sem: 2.41, sem_com: 5,
+    ret: {'tot':[8599,6999], 'ca':[7950,6348], 'c':[7942,6342]},
     productos: {'Hoteles':12507983, 'Vuelos':11119252, 'Carrito':8312328, 'Paquete':5249779, 'Universal':707913, 'Disney':677625, 'Autos':375131, 'Actividades':364195, 'Traslados':277261, 'Alquileres':214616, 'Asistencia':201190},
     paises: {'BR':21333572, 'MX':10433436, 'CO':4423714, 'CL':1780104, 'AR':1450923, 'PE':557999, 'PA':97938, 'US':85323, 'UY':912},
     cancel_tipo: {'Timeout Client':12612788, 'Agency Canceled':8316424, 'Booking Error':6044009, 'Collection Error':2637442, 'Risk Rejected':1320087, 'Duplicated Reservation':359365},
@@ -1087,6 +1114,7 @@ const MONTHLY = {
     gb_confirmado: 40509731, gb_cancelado: 35053103, gb_activo: 2081286,
     orders_confirmado: 49997, orders_cancelado: 26988, orders_activo: 1630,
     nr: 4425243, agencias_3w: 2825, cotizaron: 6545, frec_sem: 2.11, sem_com: 4,
+    ret: {'tot':[9232,7351], 'ca':[8603,6658], 'c':[8597,6646]},
     productos: {'Hoteles':12387921, 'Vuelos':12016985, 'Carrito':8406432, 'Paquete':5199948, 'Universal':508572, 'Disney':453643, 'Actividades':354800, 'Autos':334900, 'Traslados':282663, 'Asistencia':218087, 'Alquileres':214910},
     paises: {'BR':21403334, 'MX':11061074, 'CO':4425230, 'CL':1451801, 'AR':1381302, 'PE':663736, 'US':61155, 'PA':56311, 'UY':5787},
     cancel_tipo: {'Timeout Client':12702402, 'Agency Canceled':8008971, 'Booking Error':6543585, 'Collection Error':2946707, 'Risk Rejected':1471831, 'Duplicated Reservation':318010},
@@ -1116,6 +1144,7 @@ const MONTHLY = {
     gb_confirmado: 43426092, gb_cancelado: 35446841, gb_activo: 2772382,
     orders_confirmado: 52709, orders_cancelado: 27661, orders_activo: 2024,
     nr: 4669417, agencias_3w: 2957, cotizaron: 6751, frec_sem: 2.12, sem_com: 4,
+    ret: {'tot':[9288,7463], 'ca':[8640,6797], 'c':[8626,6773]},
     productos: {'Vuelos':13312351, 'Hoteles':12502596, 'Carrito':9336937, 'Paquete':5667134, 'Universal':535968, 'Disney':492591, 'Actividades':384254, 'Autos':315811, 'Traslados':297475, 'Alquileres':239394, 'Asistencia':196882},
     paises: {'BR':22918240, 'MX':12506632, 'CO':4740172, 'AR':1361995, 'CL':1326859, 'PE':413205, 'US':87141, 'PA':67710, 'UY':4137},
     cancel_tipo: {'Timeout Client':12891190, 'Agency Canceled':7524657, 'Booking Error':6686748, 'Collection Error':3316826, 'Risk Rejected':1266540, 'Duplicated Reservation':381060},
@@ -1145,6 +1174,7 @@ const MONTHLY = {
     gb_confirmado: 41916878, gb_cancelado: 34062971, gb_activo: 2952249,
     orders_confirmado: 50527, orders_cancelado: 26346, orders_activo: 2412,
     nr: 4590361, agencias_3w: 3795, cotizaron: 6820, frec_sem: 2.4, sem_com: 5,
+    ret: {'tot':[9476,7557], 'ca':[8894,6936], 'c':[8859,6888]},
     productos: {'Vuelos':12513883, 'Hoteles':11148963, 'Carrito':9610070, 'Paquete':5874873, 'Disney':569858, 'Universal':497175, 'Actividades':433768, 'Autos':346694, 'Traslados':338208, 'Alquileres':215622, 'Asistencia':209073},
     paises: {'BR':20915290, 'MX':10599971, 'CO':5461895, 'CL':2192092, 'AR':1852110, 'PE':617175, 'US':200224, 'PA':74264, 'UY':3856},
     cancel_tipo: {'Timeout Client':12451646, 'Agency Canceled':7156331, 'Booking Error':6575588, 'Collection Error':3314527, 'Risk Rejected':1140378, 'Duplicated Reservation':461653},
@@ -1174,6 +1204,7 @@ const MONTHLY = {
     gb_confirmado: 45822451, gb_cancelado: 37283324, gb_activo: 4435364,
     orders_confirmado: 55879, orders_cancelado: 29281, orders_activo: 3498,
     nr: 5355092, agencias_3w: 3099, cotizaron: 7320, frec_sem: 2.11, sem_com: 4,
+    ret: {'tot':[9612,7814], 'ca':[9002,7168], 'c':[8963,7125]},
     productos: {'Vuelos':12584627, 'Hoteles':12394516, 'Carrito':11722691, 'Paquete':6079120, 'Universal':645602, 'Disney':596375, 'Actividades':498485, 'Autos':398347, 'Traslados':383186, 'Asistencia':237227, 'Alquileres':187168},
     paises: {'BR':25386631, 'MX':10476699, 'CO':5562210, 'AR':2198016, 'CL':1449997, 'PE':564167, 'US':101382, 'PA':68936, 'UY':14414},
     cancel_tipo: {'Timeout Client':12262563, 'Agency Canceled':7879989, 'Booking Error':7594008, 'Collection Error':3898692, 'Risk Rejected':1450920, 'Duplicated Reservation':533109},
@@ -1203,6 +1234,7 @@ const MONTHLY = {
     gb_confirmado: 43086692, gb_cancelado: 34318467, gb_activo: 6311631,
     orders_confirmado: 51836, orders_cancelado: 26112, orders_activo: 4916,
     nr: 4958569, agencias_3w: 3039, cotizaron: 7204, frec_sem: 2.09, sem_com: 4,
+    ret: {'tot':[10124,7982], 'ca':[9516,7353], 'c':[9467,7287]},
     productos: {'Vuelos':12068945, 'Hoteles':11700497, 'Carrito':10393846, 'Paquete':6411548, 'Disney':518950, 'Universal':454736, 'Actividades':378088, 'Autos':329282, 'Traslados':316761, 'Asistencia':235113, 'Alquileres':190766},
     paises: {'BR':24412856, 'MX':9362091, 'CO':4767183, 'AR':2236961, 'CL':1718700, 'PE':420564, 'US':104526, 'PA':63028, 'UY':783},
     cancel_tipo: {'Timeout Client':10753532, 'Booking Error':7838953, 'Agency Canceled':6607963, 'Collection Error':3498206, 'Risk Rejected':1706407, 'Duplicated Reservation':502034},
@@ -1232,6 +1264,7 @@ const MONTHLY = {
     gb_confirmado: 42668732, gb_cancelado: 33194342, gb_activo: 9666850,
     orders_confirmado: 50592, orders_cancelado: 24103, orders_activo: 8114,
     nr: 4866688, agencias_3w: 3917, cotizaron: 7379, frec_sem: 2.42, sem_com: 5,
+    ret: {'tot':[9989,7900], 'ca':[9400,7289], 'c':[9325,7189]},
     productos: {'Vuelos':12432544, 'Hoteles':10678151, 'Carrito':10177762, 'Paquete':6369982, 'Disney':844621, 'Universal':559528, 'Actividades':390625, 'Autos':353929, 'Traslados':327395, 'Asistencia':297028, 'Alquileres':218262},
     paises: {'BR':23866954, 'MX':8345926, 'CO':5828950, 'AR':2081502, 'CL':1999319, 'PE':367088, 'US':147319, 'PA':30710, 'UY':965},
     cancel_tipo: {'Timeout Client':10813897, 'Booking Error':7593871, 'Agency Canceled':5932535, 'Collection Error':3313389, 'Risk Rejected':1547074, 'Duplicated Reservation':426884},
@@ -1261,6 +1294,7 @@ const MONTHLY = {
     gb_confirmado: 42044340, gb_cancelado: 30369464, gb_activo: 9389591,
     orders_confirmado: 52030, orders_cancelado: 23265, orders_activo: 7978,
     nr: 4806036, agencias_3w: 2936, cotizaron: 7324, frec_sem: 2.06, sem_com: 4,
+    ret: {'tot':[9929,7968], 'ca':[9352,7346], 'c':[9232,7194]},
     productos: {'Vuelos':12712656, 'Hoteles':11427184, 'Carrito':9120546, 'Paquete':6035690, 'Disney':671373, 'Universal':509230, 'Actividades':377073, 'Autos':362353, 'Traslados':319353, 'Asistencia':286962, 'Alquileres':221921},
     paises: {'BR':22669463, 'MX':7866248, 'CO':5901908, 'CL':2536617, 'AR':2307296, 'PE':492885, 'US':192226, 'PA':75901, 'UY':1797},
     cancel_tipo: {'Timeout Client':12402130, 'Booking Error':7891122, 'Agency Canceled':6392659, 'Risk Rejected':1369445, 'Duplicated Reservation':408420, 'Collection Error':375470},
@@ -1290,6 +1324,7 @@ const MONTHLY = {
     gb_confirmado: 42967552, gb_cancelado: 31481668, gb_activo: 9745051,
     orders_confirmado: 53259, orders_cancelado: 25029, orders_activo: 8283,
     nr: 5038433, agencias_3w: 3201, cotizaron: 7666, frec_sem: 2.1, sem_com: 4,
+    ret: {'tot':[10124,8141], 'ca':[9529,7490], 'c':[9357,7208]},
     productos: {'Vuelos':12461720, 'Hoteles':12216072, 'Carrito':8759330, 'Paquete':6660273, 'Disney':703362, 'Universal':644843, 'Actividades':337906, 'Autos':335863, 'Traslados':289114, 'Alquileres':283944, 'Asistencia':275124},
     paises: {'BR':22431502, 'MX':9232455, 'CO':5000065, 'AR':3458695, 'CL':1908037, 'PE':709540, 'US':194410, 'PA':32080, 'UY':768},
     cancel_tipo: {'Timeout Client':13959429, 'Booking Error':7132957, 'Agency Canceled':6897061, 'Risk Rejected':1152352, 'Duplicated Reservation':397048, 'Collection Error':372413},
@@ -1756,6 +1791,40 @@ function renderT1(sel, cmp) {
 // ═══════════════════════════════════════════════════════════════════
 //  TAB 2 — AGENCIAS
 // ═══════════════════════════════════════════════════════════════════
+function renderRetencion(sel, cmp) {
+  const d = MONTHLY[sel], p = cmp ? MONTHLY[cmp] : null;
+  const yk = sel ? `${parseInt(sel.slice(0,4))-1}${sel.slice(4)}` : null;
+  const y = yk && MONTHLY[yk] ? MONTHLY[yk] : null;
+  const prevKey = k => { const yy = +k.slice(0,4), mm = +k.slice(4); return mm === 1 ? `${yy-1}12` : `${yy}${String(mm-1).padStart(2,'0')}`; };
+  const el = document.getElementById('t2-ret-table'), note = document.getElementById('t2-ret-note');
+  const sub = document.getElementById('t2-ret-sub');
+  if (!d?.ret) { el.innerHTML = '<div style="padding:12px;color:var(--mut)">Sin datos de retención para este período.</div>'; note.innerHTML = ''; return; }
+  sub.textContent = `Compraron en ${lbl(prevKey(sel))} y volvieron en ${lbl(sel)}`;
+  const DEFS = [['tot','Órdenes totales (con canceladas)'], ['ca','Confirmadas + activas'], ['c','Solo confirmadas']];
+  const pctOf = (e,k) => (e?.ret?.[k]?.[0]) ? e.ret[k][1] / e.ret[k][0] * 100 : null;
+  const pp = (a,b) => {
+    if (a==null || b==null) return '<span class="delta nd">—</span>';
+    const v = a - b;
+    return `<span class="delta ${v>=0?'up':'dn'}">${v>=0?'+':''}${v.toFixed(1)} pp</span>`;
+  };
+  const rows = DEFS.map(([k,name]) => {
+    const v = pctOf(d,k), pv = pctOf(p,k), yv = pctOf(y,k);
+    return `<tr><td><b>${name}</b></td>
+      <td>${d.ret[k][0].toLocaleString('es')}</td><td>${d.ret[k][1].toLocaleString('es')}</td>
+      <td><b>${v.toFixed(1)}%</b></td>
+      <td>${pv!=null ? pv.toFixed(1)+'%' : '—'}</td><td>${cmp ? pp(v,pv) : '—'}</td>
+      <td>${yv!=null ? yv.toFixed(1)+'%' : '—'}</td><td>${y ? pp(v,yv) : '—'}</td></tr>`;
+  }).join('');
+  el.innerHTML = `<table class="stbl" style="width:100%;border-collapse:collapse;font-size:12.5px">
+    <thead class="dark"><tr><th style="text-align:left">Definición de compra</th>
+      <th>Compraron ${lbl(prevKey(sel))}</th><th>Volvieron</th><th>Retención</th>
+      <th>${cmp ? 'Ret. ' + lbl(cmp) : 'Comparación'}</th><th>Δ pp</th><th>${y ? 'Ret. ' + lbl(yk) : 'Año anterior'}</th><th>Δ pp YoY</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+  note.innerHTML = 'Retención = agencias que compraron el mes anterior y volvieron a comprar este mes, sobre las que compraron el mes anterior. ' +
+    'Compra = al menos una orden creada en el mes con los estados indicados. Sin agencias test. ' +
+    'Con activas, el porcentaje sube porque cuentan agencias con compras aún abiertas.';
+}
+
 function renderT2(sel, cmp) {
   const d = MONTHLY[sel], p = cmp ? MONTHLY[cmp] : null;
   const yoyMk2 = sel ? (()=>{ const k=`${parseInt(sel.slice(0,4))-1}${sel.slice(4)}`; return MONTHLY[k]?k:null; })() : null;
@@ -3327,11 +3396,16 @@ function renderResumen(sel, cmp) {
     momV: (mom && mom[key]!=null && d?.[key]!=null) ? vp(d[key], mom[key]) : null,
     yoyV: (y   && y[key]!=null   && d?.[key]!=null) ? vp(d[key], y[key])   : null,
   });
+  const retPct = (e, k='ca') => (e && e.ret && e.ret[k] && e.ret[k][0]) ? e.ret[k][1] / e.ret[k][0] * 100 : null;
   const kpis2 = [
     { icon:'💵', lbl:'Net Revenue', note: 'Mes calendario · P&L provisorio', val: d?.nr,
       fmt: v => v==null ? '—' : `USD ${(v/1e6).toFixed(2)}M`, ...pv('nr') },
     { icon:'🔁', lbl:'Compradoras 3+ semanas', note: d?.sem_com ? `KR 2.2 · mes comercial de ${d.sem_com} semanas` : '', val: d?.agencias_3w, fmt: fmtK, ...pv('agencias_3w') },
     { icon:'🧾', lbl:'Agencias que cotizaron', note: 'KR 2.1 · mes calendario', val: d?.cotizaron, fmt: fmtK, ...pv('cotizaron') },
+    { icon:'🔄', lbl:'Retención de agencias', note: 'Compraron el mes ant. y este · conf. + activas',
+      val: retPct(d), fmt: v => v==null ? '—' : `${v.toFixed(1)}%`, isPP: true,
+      momV: (retPct(d)!=null && retPct(mom)!=null) ? retPct(d) - retPct(mom) : null,
+      yoyV: (retPct(d)!=null && retPct(y)!=null)   ? retPct(d) - retPct(y)   : null },
     { icon:'📅', lbl:'Frecuencia mensual', note: d?.sem_com ? `Semanas con compra por agencia · mes de ${d.sem_com} sem` : '', val: d?.frec_sem,
       fmt: v => v==null ? '—' : `${v.toFixed(2)} sem`, ...pv('frec_sem') },
   ];
@@ -3854,7 +3928,7 @@ function render() {
 
   if (activeTab === 't0') renderResumen(sel, cmp);
   if (activeTab === 't1') renderT1(sel, cmp);
-  if (activeTab === 't2') renderT2(sel, cmp);
+  if (activeTab === 't2') { renderT2(sel, cmp); renderRetencion(sel, cmp); }
   if (activeTab === 't3') renderT3(sel, cmp);
   if (activeTab === 't4') renderT4(sel, cmp);
   if (activeTab === 't5') renderT5(sel, cmp);
